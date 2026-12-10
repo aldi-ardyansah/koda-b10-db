@@ -42,3 +42,47 @@ metode_pembayaran {
   string metode_pembayaran
 }
 ```
+
+```dbdiagram
+Table pengguna {
+  id_pengguna int [pk]
+  nama string
+  email string
+  password string
+  nomor_telepon string
+}
+
+Table wallet {
+  id_wallet int [pk]
+  id_pengguna int
+  nomor_wallet string
+  saldo decimal
+  status string
+}
+
+Table transaksi {
+  id_transaksi int [pk]
+  id_wallet int
+  id_kategori int
+  id_metode_pembayaran int
+  nominal decimal
+  tanggal_transaksi datetime
+  keterangan string
+  status string
+}
+
+Table kategori_transaksi {
+  id_kategori int [pk]
+  kategori string
+}
+
+Table metode_pembayaran {
+  id_metode_pembayaran int [pk]
+  metode_pembayaran string
+}
+
+Ref: pengguna.id_pengguna < wallet.id_pengguna
+Ref: wallet.id_wallet < transaksi.id_wallet
+Ref: kategori_transaksi.id_kategori < transaksi.id_kategori
+Ref: metode_pembayaran.id_metode_pembayaran < transaksi.id_metode_pembayaran
+```
