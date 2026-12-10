@@ -16,7 +16,6 @@ pengguna {
 wallet {
   int id_wallet PK
   int id_pengguna FK
-  string nomor_wallet
   decimal saldo
   string status
 }
