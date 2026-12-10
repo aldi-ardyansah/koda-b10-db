@@ -1,3 +1,9 @@
+# Koda Academy Batch 10
+
+## Database
+
+### ERD Database e-Wallet
+
 ```mermaid
 erDiagram
   pengguna ||--o{ wallet : owns

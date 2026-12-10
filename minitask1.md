@@ -1,3 +1,9 @@
+# Koda Academy Batch 10
+
+## Database
+
+### ERD Database Perpustakaan
+
 ```mermaid
 erDiagram
 
