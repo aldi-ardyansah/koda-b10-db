@@ -2,7 +2,7 @@
 
 ## Database
 
-### ERD Database Perpustakaan
+### ERD Database Perpustakaan (Mermaid)
 
 ```mermaid
 erDiagram
@@ -49,6 +49,8 @@ peminjaman {
 }
 
 ```
+
+### ERD Database Perpustakaan (DB Diagram)
 
 ```dbdiagram
 Table buku {

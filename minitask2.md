@@ -2,7 +2,7 @@
 
 ## Database
 
-### ERD Database e-Wallet
+### ERD Database e-Wallet (Mermaid)
 
 ```mermaid
 erDiagram
@@ -47,6 +47,8 @@ metode_pembayaran {
   string metode_pembayaran
 }
 ```
+
+### ERD Database e-Wallet (DB Diagram)
 
 ```dbdiagram
 Table pengguna {
