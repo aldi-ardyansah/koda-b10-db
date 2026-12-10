@@ -7,12 +7,12 @@
 ```mermaid
 erDiagram
 
-kategori ||--o{ buku : "is included in"
-rak_buku ||--o{ buku : "is included in"
+kategori ||--o{ buku : "bagian dari"
+rak_buku ||--o{ buku : "berlokasi di"
 
-peminjam ||--o{ peminjaman : "is included in"
-petugas ||--o{ peminjaman : "is included in"
-buku ||--o{ peminjaman : "is included in"
+peminjam ||--o{ peminjaman : "meminjam"
+petugas ||--o{ peminjaman : "mencatat"
+buku ||--o{ peminjaman : "dipinjam"
 
 buku {
   int id_buku PK
@@ -46,6 +46,7 @@ peminjaman {
   int id_peminjam FK
   int id_petugas FK
   int id_buku FK
+  string tanggal_peminjaman
 }
 
 ```
