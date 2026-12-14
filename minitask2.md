@@ -9,7 +9,6 @@ erDiagram
   pengguna ||--o{ wallet : owns
   wallet ||--o{ transaksi : performs
   kategori_transaksi ||--o{ transaksi : categorizes
-  metode_pembayaran ||--o{ transaksi : uses
 
 pengguna {
   int id_pengguna PK
