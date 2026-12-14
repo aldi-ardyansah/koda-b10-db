@@ -30,7 +30,8 @@ transaksi {
   int id_transaksi PK
   int id_wallet FK
   int id_kategori FK
-  int id_metode_pembayaran FK
+  int id_pengirim
+  int id_penerima
   decimal nominal
   datetime tanggal_transaksi
   string keterangan
@@ -40,11 +41,6 @@ transaksi {
 kategori_transaksi {
   int id_kategori PK
   string kategori
-}
-
-metode_pembayaran {
-  int id_metode_pembayaran PK
-  string metode_pembayaran
 }
 ```
 
@@ -71,7 +67,6 @@ Table transaksi {
   id_transaksi int [pk]
   id_wallet int
   id_kategori int
-  id_metode_pembayaran int
   id_pengirim int
   id_penerima int
   nominal decimal
@@ -83,11 +78,6 @@ Table transaksi {
 Table kategori_transaksi {
   id_kategori int [pk]
   kategori string
-}
-
-Table metode_pembayaran {
-  id_metode_pembayaran int [pk]
-  metode_pembayaran string
 }
 
 Ref: pengguna.id_pengguna < wallet.id_pengguna
