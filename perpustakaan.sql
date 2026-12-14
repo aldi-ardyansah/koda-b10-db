@@ -112,3 +112,20 @@ INSERT INTO buku (buku, id_kategori, id_rak_buku) VALUES
 ('Belajar Desain Grafis', 8, 8),
 ('Matematika Diskrit', 9, 9),
 ('Laskar Pelangi', 10, 10);
+
+INSERT INTO peminjaman (
+  id_peminjam,
+  id_petugas,
+  id_buku,
+  tanggal_peminjaman
+) VALUES
+(1, 1, 1, '2026-12-01'),
+(2, 2, 2, '2026-12-02'),
+(3, 3, 3, '2026-12-03'),
+(4, 4, 4, '2026-12-04'),
+(5, 5, 5, '2026-12-05'),
+(6, 6, 6, '2026-12-06'),
+(7, 7, 7, '2026-12-07'),
+(8, 8, 8, '2026-12-08'),
+(9, 9, 9, '2026-12-09'),
+(10, 10, 10, '2026-12-10');

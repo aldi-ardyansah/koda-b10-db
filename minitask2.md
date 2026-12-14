@@ -72,6 +72,8 @@ Table transaksi {
   id_wallet int
   id_kategori int
   id_metode_pembayaran int
+  id_pengirim int
+  id_penerima int
   nominal decimal
   tanggal_transaksi datetime
   keterangan string
@@ -91,5 +93,4 @@ Table metode_pembayaran {
 Ref: pengguna.id_pengguna < wallet.id_pengguna
 Ref: wallet.id_wallet < transaksi.id_wallet
 Ref: kategori_transaksi.id_kategori < transaksi.id_kategori
-Ref: metode_pembayaran.id_metode_pembayaran < transaksi.id_metode_pembayaran
 ```
