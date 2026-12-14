@@ -346,25 +346,25 @@ INSERT INTO movies_actors (movie_id, actor_id, role) VALUES
 
 /* Join Directors dan Genres ke Table Movies dengan Limit Keluaran Sebanyak 50 */
 SELECT
-    movies.title AS title,
-    CONCAT(directors.first_name, ' ', directors.last_name) AS director_name,
-    genres.name AS genre
+  movies.title AS title,
+  CONCAT(directors.first_name, ' ', directors.last_name) AS director_name,
+  genres.name AS genre
 FROM movies
 JOIN directors
-    ON movies.director_id = directors.id
+  ON movies.director_id = directors.id
 JOIN genres
-    ON movies.genre_id = genres.id
+  ON movies.genre_id = genres.id
 ORDER BY title ASC
 LIMIT 50;
 
 /* Join Movies dan Roles Berdasarkan Table Actors */
 SELECT
-    CONCAT(actors.first_name, ' ', actors.last_name) AS actor_name,
-    movies.title,
-    movies_actors.role
+  CONCAT(actors.first_name, ' ', actors.last_name) AS actor_name,
+  movies.title,
+  movies_actors.role
 FROM movies
 JOIN movies_actors
-    ON movies.id = movies_actors.movie_id
+  ON movies.id = movies_actors.movie_id
 JOIN actors
-    ON movies_actors.actor_id = actors.id
+  ON movies_actors.actor_id = actors.id
 ORDER BY actor_name ASC;
