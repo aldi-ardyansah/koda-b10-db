@@ -344,19 +344,19 @@ INSERT INTO movies_actors (movie_id, actor_id, role) VALUES
 
 /* ========== QUERY ========== */
 
-SELECT *
+SELECT release_date
 FROM movies
 WHERE EXTRACT(YEAR FROM release_date) > 2000;
 
-SELECT *
+SELECT first_name
 FROM actors
 WHERE first_name LIKE '%s';
 
-SELECT *
+SELECT rating, release_date
 FROM movies
 WHERE rating BETWEEN 5 AND 7
 AND EXTRACT(YEAR FROM release_date) BETWEEN 2004 AND 2006;
 
-SELECT *
+SELECT rating
 FROM movies
 WHERE rating = 6.0;
