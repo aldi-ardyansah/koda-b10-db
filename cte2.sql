@@ -16,26 +16,18 @@ VALUES
     (103, 'Keyboard', 1, 25.00, '2024-04-02'),
     (101, 'Mouse', 3, 15.00, '2024-04-03');
 
-/* Mencari Customer yang Membeli Keyboard dengan Total Harga Pembelian Keyboard > 30 (Non-CTE) */
-SELECT
-    customer_id,
-    SUM(quantity * price_per_unit) AS total_purchase
-FROM sales
-WHERE product = 'Keyboard'
-GROUP BY customer_id
-HAVING SUM(quantity * price_per_unit) > 30;
-
-/* Mencari Customer yang Membeli Keyboard dengan Total Harga Pembelian Keyboard > 30 (CTE) */
-WITH keyboard_sales AS (
+/* Mencari Produk yang Hanya Terjual 1 Kali dan Siapa Pembelinya */
+WITH product_sales AS (
     SELECT
-        customer_id,
-        SUM(quantity * price_per_unit) AS total_purchase
+        product,
+        COUNT(*) AS total_sales
     FROM sales
-    WHERE product = 'Keyboard'
-    GROUP BY customer_id
+    GROUP BY product
+    HAVING COUNT(*) = 1
 )
 SELECT
-    customer_id,
-    total_purchase
-FROM keyboard_sales
-WHERE total_purchase > 30;
+    sales.product,
+    sales.customer_id
+FROM sales
+JOIN product_sales
+    ON sales.product = product_sales.product;
