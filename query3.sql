@@ -351,7 +351,7 @@ SELECT
 FROM directors
 JOIN movies
     ON movies.director_id = directors.id
-GROUP BY directors.id, directors.first_name, directors.last_name;
+GROUP BY directors.first_name, directors.last_name;
 
 /* Mendapatkan Actors yang Memiliki Roles Lebih dari 5 */
 SELECT
@@ -360,7 +360,7 @@ SELECT
 FROM actors
 JOIN movies_actors
     ON actors.id = movies_actors.actor_id
-GROUP BY actors.id, actors.first_name, actors.last_name
+GROUP BY actors.first_name, actors.last_name
 HAVING COUNT(movies_actors.actor_id) > 5;
 
 /* Mendapatkan Directors Paling Produktif Sepanjang Masa */
@@ -370,8 +370,9 @@ SELECT
 FROM directors
 JOIN movies
     ON movies.director_id = directors.id
-GROUP BY directors.id, directors.first_name, directors.last_name
-ORDER BY total_movies DESC;
+GROUP BY directors.first_name, directors.last_name
+ORDER BY total_movies DESC
+LIMIT 1;
 
 /* Mendapatkan Tahun Tersibuk Sepanjang Masa */
 SELECT
@@ -383,12 +384,17 @@ GROUP BY EXTRACT(YEAR FROM release_date)
 ORDER BY total_movies DESC
 LIMIT 1;
 
-/* Mendapatkan Movies Berdasarkan Genres dalam 1 Record */
+/* Mendapatkan Movies Berdasarkan Actor dalam 1 Record */
 SELECT
     movies.title,
-    STRING_AGG(genres.name, ', ') AS genres
+    STRING_AGG(
+        CONCAT(actors.first_name, ' ', actors.last_name),
+        ', '
+    ) AS actors
 FROM movies
-JOIN genres
-    ON movies.genre_id = genres.id
-GROUP BY movies.id, movies.title
+JOIN movies_actors
+    ON movies.id = movies_actors.movie_id
+JOIN actors
+    ON movies_actors.actor_id = actors.id
+GROUP BY movies.title
 ORDER BY movies.title;
