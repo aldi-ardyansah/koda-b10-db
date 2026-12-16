@@ -23,7 +23,6 @@ WITH product_sales AS (
         COUNT(*) AS total_sales
     FROM sales
     GROUP BY product
-    HAVING COUNT(*) = 1
 )
 SELECT
     sales.product,

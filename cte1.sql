@@ -23,7 +23,7 @@ WITH keyboard_sales AS (
         SUM(quantity * price_per_unit) AS total_purchase
     FROM sales
     WHERE product = 'Keyboard'
-    GROUP BY customer_id
+    GROUP BY sale_id
 )
 SELECT
     customer_id,
